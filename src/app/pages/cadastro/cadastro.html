@@ -1,1 +1,65 @@
-<p>cadastro works!</p>
+<section class="cadastro-container">
+
+    <div class="apresentacao">
+
+        <h1>Seu futuro começa aqui.</h1>
+
+        <p>
+            Dê o primeiro passo para organizar suas finanças
+            e transformar seus sonhos em conquistas.
+        </p>
+
+        <img src="images/saveflow-home.png" alt="Ilustração sobre economia financeira">
+
+    </div>
+
+    <form class="form-cadastro" (ngSubmit)="cadastrar()">
+
+        <h2>Crie sua conta</h2>
+
+        <div class="campo">
+            <label for="login">Nome de usuário</label>
+            <input id="login" name="login" type="text" placeholder="Escolha seu nome de usuário" autocomplete="username"
+                [(ngModel)]="login" required>
+        </div>
+
+        <div class="campo">
+            <label for="email">E-mail</label>
+            <input id="email" name="email" type="email" placeholder="Digite seu e-mail" autocomplete="email"
+                [(ngModel)]="email" required email>
+        </div>
+
+        <div class="campo">
+            <label for="senha">Senha</label>
+            <input id="senha" name="senha" type="password" placeholder="Mínimo de 8 caracteres"
+                autocomplete="new-password" [(ngModel)]="senha" required>
+        </div>
+
+        <div class="campo">
+            <label for="confirmarSenha">Confirme sua senha</label>
+            <input id="confirmarSenha" name="confirmarSenha" type="password" placeholder="Digite sua senha novamente"
+                autocomplete="new-password" [(ngModel)]="confirmarSenha" required>
+        </div>
+
+        <button type="submit" [disabled]="cadastrando()">
+            {{ cadastrando() ? 'Criando conta...' : 'Criar minha conta' }}
+        </button>
+
+        <div class="mensagem-area" aria-live="polite">
+            @if (mensagem()) {
+            <p class="mensagem" [class.sucesso]="tipoMensagem() === 'sucesso'" [class.erro]="tipoMensagem() === 'erro'">
+
+                {{ mensagem() }}
+
+            </p>
+            }
+        </div>
+
+        <p class="link-login">
+            Já possui uma conta?
+            <a routerLink="/login">Entrar</a>
+        </p>
+
+    </form>
+
+</section>
