@@ -1,0 +1,42 @@
+.rodape {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 6%;
+  background-color: #f0f5ef;
+  border-top: 1px solid #e1e8df;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.logo {
+  color: #176b40;
+  font-size: 22px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.logo span {
+  color: #ed8025;
+}
+
+p {
+  font-size: 12px;
+  color: #68776e;
+  margin: 6px 0 0;
+}
+
+nav {
+  display: flex;
+  gap: 24px;
+}
+
+nav a {
+  text-decoration: none;
+  color: #176b40;
+  font-size: 13px;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
