@@ -1,0 +1,111 @@
+:host {
+  display: block;
+  background-color: #fafaf7;
+}
+
+.sobre-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 45px 6%;
+}
+
+.introducao {
+  max-width: 850px;
+}
+
+.subtitulo {
+  color: #176b40;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.introducao h1 {
+  font-size: clamp(30px, 3.5vw, 48px);
+  line-height: 1.2;
+  color: #164b35;
+  margin: 18px 0;
+}
+
+.introducao p {
+  font-size: 17px;
+  line-height: 1.8;
+  color: #53685d;
+}
+
+.valores {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 36px;
+}
+
+.valores article {
+  background-color: white;
+  border: 1px solid #dce5dd;
+  border-top: 3px solid #176b40;
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.valores h2 {
+  font-size: 21px;
+  color: #176b40;
+  margin: 0 0 12px;
+}
+
+.valores p {
+  font-size: 15px;
+  color: #53685d;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.convite {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  background-color: #ffecd8;
+  padding: 24px;
+  border-radius: 12px;
+  margin-top: 32px;
+}
+
+.convite h2 {
+  color: #854817;
+  margin: 0 0 8px;
+}
+
+.convite p {
+  color: #854817;
+  margin: 0;
+}
+
+.convite a {
+  background-color: #ed8025;
+  color: #38230e;
+  padding: 12px 22px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.convite a:hover {
+  background-color: #d9701e;
+}
+
+@media (max-width: 768px) {
+  .sobre-container {
+    padding: 28px 6%;
+  }
+
+  .valores {
+    grid-template-columns: 1fr;
+  }
+
+  .convite {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

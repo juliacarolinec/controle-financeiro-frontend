@@ -1,0 +1,144 @@
+:host {
+  display: block;
+  background-color: #fafaf7;
+}
+
+.contato-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 6%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 64px;
+}
+
+/* Apresentação */
+
+.subtitulo {
+  font-size: 14px;
+  color: #176b40;
+  font-weight: 600;
+}
+
+.contato-introducao h1 {
+  font-size: clamp(30px, 3.5vw, 52px);
+  line-height: 1.15;
+  color: #164b35;
+  margin: 18px 0;
+}
+
+.contato-introducao p {
+  color: #53685d;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.contato-card {
+  background-color: #ffecd8;
+  color: #854817;
+  border-radius: 16px;
+  padding: 28px;
+  margin-top: 28px;
+  text-align: center;
+}
+
+.contato-card svg {
+  color: #ed8025;
+}
+
+.contato-card h3 {
+  font-size: 19px;
+  margin: 12px 0 0;
+}
+
+/* Formulário */
+
+.form-contato {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 26px;
+  background-color: white;
+  border: 1px solid #dce5dd;
+  border-radius: 16px;
+}
+
+.form-contato h2 {
+  margin: 0 0 6px;
+  color: #176b40;
+  font-size: 23px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.campo label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #20372b;
+}
+
+.campo input,
+.campo textarea {
+  width: 100%;
+  padding: 11px 12px;
+  box-sizing: border-box;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+}
+
+.campo textarea {
+  resize: vertical;
+}
+
+.campo input:focus,
+.campo textarea:focus {
+  border-color: #176b40;
+  box-shadow: 0 0 0 3px rgba(23, 107, 64, 0.1);
+}
+
+.campo .ng-invalid.ng-touched {
+  border-color: #dc3545;
+}
+
+.form-contato button {
+  background-color: #ed8025;
+  color: #38230e;
+  border: none;
+  padding: 13px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.form-contato button:hover {
+  background-color: #d9701e;
+}
+
+.status {
+  font-size: 13px;
+  color: #9f3333;
+  margin: 0;
+}
+
+/* Responsividade */
+
+@media (max-width: 768px) {
+  .contato-container {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 28px 6%;
+  }
+
+  .form-contato {
+    padding: 20px;
+  }
+}
