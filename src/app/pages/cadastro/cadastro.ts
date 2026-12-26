@@ -23,6 +23,9 @@ export class Cadastro {
   tipoMensagem = signal<'sucesso' | 'erro' | null>(null);
   cadastrando = signal(false);
 
+  senhaVisivel = signal(false);
+  confirmacaoVisivel = signal(false);
+
   cadastrar() {
 
     if (this.cadastrando()) {
@@ -83,5 +86,15 @@ export class Cadastro {
     this.email = '';
     this.senha = '';
     this.confirmarSenha = '';
+    this.senhaVisivel.set(false);
+    this.confirmacaoVisivel.set(false);
+  }
+
+  alterarVisibilidadeSenha() {
+    this.senhaVisivel.update(atual => !atual);
+  }
+
+  alterarVisibilidadeConfirmacao() {
+    this.confirmacaoVisivel.update(atual => !atual);
   }
 }

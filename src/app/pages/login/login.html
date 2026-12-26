@@ -1,1 +1,70 @@
-<p>login works!</p>
+<section class="login-container">
+
+    <div class="apresentacao">
+
+        <h1>Que bom ter você de volta!</h1>
+
+        <p>
+            Continue construindo o futuro que você deseja.
+        </p>
+
+        <img src="images/saveflow-home.png" alt="Ilustração sobre economia financeira">
+
+    </div>
+
+    <form class="form-login" (ngSubmit)="entrar()">
+
+        <h2>Entre na sua conta</h2>
+
+        <div class="campo">
+            <label for="login">Nome de usuário</label>
+
+            <input id="login" name="login" type="text" placeholder="Digite seu login" autocomplete="username"
+                [(ngModel)]="login" required>
+        </div>
+
+        <div class="campo">
+            <label for="senha">Senha</label>
+
+            <div class="campo-senha">
+
+                <input id="senha" name="senha" [type]="senhaVisivel() ? 'text' : 'password'"
+                    placeholder="Digite sua senha" autocomplete="current-password" [(ngModel)]="senha" required>
+
+                <button type="button" class="btn-visibilidade" (click)="alterarVisibilidadeSenha()"
+                    [attr.aria-label]="senhaVisivel() ? 'Ocultar senha' : 'Mostrar senha'">
+
+                    <i [class]="senhaVisivel() ? 'bi bi-eye-slash-fill' : 'bi bi-eye'" aria-hidden="true">
+                    </i>
+
+                </button>
+
+            </div>
+        </div>
+
+        <button type="submit" class="btn-entrar">
+            Entrar
+        </button>
+
+        <div class="mensagem-area" aria-live="polite">
+            @if (mensagem()) {
+            <p class="mensagem">{{ mensagem() }}</p>
+            }
+        </div>
+
+        <div class="divisor">
+            <span>ou</span>
+        </div>
+
+        <button type="button" class="btn-google" disabled>
+            Continuar com Google
+        </button>
+
+        <p class="link-cadastro">
+            Ainda não tem uma conta?
+            <a routerLink="/cadastro">Cadastre-se</a>
+        </p>
+
+    </form>
+
+</section>

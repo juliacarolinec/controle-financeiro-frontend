@@ -86,7 +86,7 @@
     border-color: #dc3545;
 }
 
-.form-cadastro button {
+.form-cadastro button[type="submit"] {
     background-color: #ed8025;
     color: #38230e;
     padding: 13px;
@@ -98,11 +98,11 @@
     cursor: pointer;
 }
 
-.form-cadastro button:hover:not(:disabled) {
+.form-cadastro button[type="submit"]:hover:not(:disabled) {
     background-color: #d9701e;
 }
 
-.form-cadastro button:disabled {
+.form-cadastro button[type="submit"]:disabled {
     opacity: 0.6;
     cursor: not-allowed;
 }
@@ -162,4 +162,31 @@
 
 .mensagem-area {
     min-height: 38px;
+}
+
+.campo-senha {
+    position: relative;
+}
+
+.campo-senha input {
+    padding-right: 48px;
+}
+
+.btn-visibilidade {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    background: transparent;
+    border: none;
+    color: #68766c;
+    cursor: pointer;
+    padding: 6px;
+}
+
+.btn-visibilidade i {
+    font-size: 20px;
+    line-height: 1;
 }

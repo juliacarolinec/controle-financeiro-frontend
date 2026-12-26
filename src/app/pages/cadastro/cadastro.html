@@ -31,14 +31,41 @@
 
         <div class="campo">
             <label for="senha">Senha</label>
-            <input id="senha" name="senha" type="password" placeholder="Mínimo de 8 caracteres"
-                autocomplete="new-password" [(ngModel)]="senha" required>
+
+            <div class="campo-senha">
+
+                <input id="senha" name="senha" [type]="senhaVisivel() ? 'text' : 'password'"
+                    placeholder="Mínimo de 8 caracteres" autocomplete="new-password" [(ngModel)]="senha" required>
+
+                <button type="button" class="btn-visibilidade" (click)="alterarVisibilidadeSenha()"
+                    [attr.aria-label]="senhaVisivel() ? 'Ocultar senha' : 'Mostrar senha'">
+
+                    <i [class]="senhaVisivel() ? 'bi bi-eye-slash-fill' : 'bi bi-eye'" aria-hidden="true">
+                    </i>
+
+                </button>
+
+            </div>
         </div>
 
         <div class="campo">
             <label for="confirmarSenha">Confirme sua senha</label>
-            <input id="confirmarSenha" name="confirmarSenha" type="password" placeholder="Digite sua senha novamente"
-                autocomplete="new-password" [(ngModel)]="confirmarSenha" required>
+
+            <div class="campo-senha">
+
+                <input id="confirmarSenha" name="confirmarSenha" [type]="confirmacaoVisivel() ? 'text' : 'password'"
+                    placeholder="Digite sua senha novamente" autocomplete="new-password" [(ngModel)]="confirmarSenha"
+                    required>
+
+                <button type="button" class="btn-visibilidade" (click)="alterarVisibilidadeConfirmacao()"
+                    [attr.aria-label]="confirmacaoVisivel() ? 'Ocultar confirmação de senha' : 'Mostrar confirmação de senha'">
+
+                    <i [class]="confirmacaoVisivel() ? 'bi bi-eye-slash-fill' : 'bi bi-eye'" aria-hidden="true">
+                    </i>
+
+                </button>
+
+            </div>
         </div>
 
         <button type="submit" [disabled]="cadastrando()">
