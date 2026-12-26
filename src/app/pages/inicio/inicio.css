@@ -1,0 +1,366 @@
+:host {
+    display: block;
+}
+
+.inicio-container {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 24px 6%;
+}
+
+.saudacao {
+    margin-bottom: 16px;
+}
+
+.saudacao h1 {
+    margin: 0 0 5px;
+    font-size: 30px;
+    color: #20372b;
+}
+
+.saudacao p {
+    margin: 0;
+    font-size: 14px;
+    color: #68776c;
+}
+
+.inicio-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+    gap: 20px;
+}
+
+.saldo-card {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background-color: #176b40;
+    color: white;
+    padding: 24px;
+    border-radius: 14px;
+}
+
+.saldo-card::before,
+.saldo-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.saldo-card::before {
+    background-color: #21794a;
+    clip-path: polygon(86% 0, 100% 0, 100% 100%, 74% 100%);
+}
+
+.saldo-card::after {
+    background-color: #32895a;
+    clip-path: polygon(100% 50%, 100% 100%, 94% 100%);
+}
+
+.saldo-card p {
+    font-size: 14px;
+    margin: 0 0 8px;
+}
+
+.saldo-card h2 {
+    font-size: clamp(26px, 3vw, 40px);
+    margin: 0;
+}
+
+.resumo-mensal {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    padding-top: 13px;
+    margin-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.resumo-mensal div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.resumo-mensal span {
+    font-size: 12px;
+}
+
+.resumo-receitas span {
+    color: #d1e7d8;
+}
+
+.resumo-despesas span {
+    color: #ffce9f;
+}
+
+.resumo-mensal strong {
+    font-size: 19px;
+}
+
+.convite-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background-color: #ffecd8;
+    color: #854817;
+    border-radius: 14px;
+    padding: 24px;
+}
+
+.convite-meta h2 {
+    font-size: 21px;
+    margin: 0 0 10px;
+}
+
+.convite-meta p {
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0 0 20px;
+}
+
+.convite-meta button,
+.btn-nova {
+    background-color: #ed8025;
+    color: #38230e;
+    border: none;
+    border-radius: 7px;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.convite-meta>i {
+    font-size: 70px;
+    color: #df914c;
+}
+
+.secao-titulo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 36px;
+    margin-bottom: 12px;
+}
+
+.secao-titulo h2 {
+    font-size: 20px;
+    color: #20372b;
+    margin: 0;
+}
+
+.secao-titulo a {
+    color: #176b40;
+    text-decoration: none;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.movimentacoes-card,
+.meta-card {
+    background-color: white;
+    border: 1px solid #dce5dd;
+    border-radius: 12px;
+    padding: 14px;
+}
+
+.movimentacao {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 0;
+    border-bottom: 1px solid #edf0ed;
+}
+
+.movimentacao-icone {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+}
+
+.movimentacao-icone.receita {
+    background-color: #e5efe6;
+    color: #176b40;
+}
+
+.movimentacao-icone.despesa {
+    background-color: #ffecd8;
+    color: #b95e1b;
+}
+
+.movimentacao-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.movimentacao-info strong {
+    font-size: 14px;
+    color: #20372b;
+}
+
+.movimentacao-info span,
+.movimentacao-data {
+    color: #68776c;
+    font-size: 12px;
+}
+
+.movimentacao-valor {
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.valor-receita {
+    color: #176b40;
+}
+
+.valor-despesa {
+    color: #b95e1b;
+}
+
+.ver-extrato {
+    display: block;
+    margin: 12px auto 0;
+    color: #176b40;
+    background: transparent;
+    border: none;
+    font-size: 12px;
+}
+
+.meta-card {
+    display: flex;
+    align-items: stretch;
+    gap: 16px;
+}
+
+.meta-imagem {
+    width: 32%;
+    min-width: 0;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.imagem-padrao {
+    display: grid;
+    place-items: center;
+    background-color: #ffecd8;
+    color: #b95e1b;
+    font-size: 40px;
+}
+
+.meta-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 0;
+}
+
+.meta-info h3 {
+    color: #20372b;
+    font-size: 15px;
+    margin: 0 0 3px;
+}
+
+.meta-valor {
+    color: #176b40;
+    font-size: 21px;
+}
+
+.meta-objetivo,
+.meta-progresso {
+    font-size: 12px;
+    color: #68776c;
+}
+
+.meta-info progress {
+    width: 100%;
+    height: 8px;
+    border: none;
+    border-radius: 8px;
+    overflow: hidden;
+    accent-color: #176b40;
+    margin-top: 6px;
+}
+
+.meta-info progress::-webkit-progress-bar {
+    background-color: #e5efe6;
+    border-radius: 8px;
+}
+
+.meta-info progress::-webkit-progress-value {
+    background-color: #176b40;
+    border-radius: 8px;
+}
+
+.adicionar-valor {
+    align-self: flex-start;
+    color: #b95e1b;
+    background: transparent;
+    border: none;
+    padding: 0;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+button:disabled {
+    cursor: not-allowed;
+}
+
+.demonstracao {
+    font-size: 12px;
+    color: #68776c;
+    margin-top: 20px;
+}
+
+@media (max-width: 900px) {
+    .inicio-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .inicio-container {
+        padding: 24px 5%;
+    }
+
+    .saldo-card,
+    .convite-meta {
+        padding: 20px;
+    }
+
+    .secao-titulo h2 {
+        font-size: 16px;
+    }
+
+    .resumo-mensal strong {
+        font-size: 15px;
+    }
+
+    .movimentacao-data {
+        display: none;
+    }
+
+    .movimentacao {
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        gap: 8px;
+    }
+
+    .movimentacao-valor {
+        font-size: 12px;
+    }
+
+    .convite-meta>i {
+        font-size: 48px;
+    }
+}

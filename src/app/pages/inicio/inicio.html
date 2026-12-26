@@ -1,1 +1,173 @@
-<p>inicio works!</p>
+<section class="inicio-container">
+
+    <div class="saudacao">
+        <h1>Olá, {{ nome }}!</h1>
+        <p>Organize seu presente. Planeje seu futuro.</p>
+    </div>
+
+    <div class="inicio-grid">
+
+        <div class="saldo-card">
+
+            <p>Saldo disponível</p>
+
+            <h2>
+                {{ resumo.saldo | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
+            </h2>
+
+            <div class="resumo-mensal">
+
+                <div class="resumo-receitas">
+                    <span>Receitas do mês</span>
+
+                    <strong>
+                        + {{ resumo.receitas | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
+                    </strong>
+                </div>
+
+                <div class="resumo-despesas">
+                    <span>Despesas do mês</span>
+
+                    <strong>
+                        − {{ resumo.despesas | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
+                    </strong>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="convite-meta">
+
+            <div>
+                <h2>Seus planos, mais perto.</h2>
+
+                <p>
+                    Transforme suas economias em novas conquistas.
+                </p>
+
+                <button type="button" disabled>
+                    + Criar uma meta
+                </button>
+            </div>
+
+            <i class="bi bi-bullseye" aria-hidden="true"></i>
+
+        </div>
+
+        <section class="movimentacoes">
+
+            <div class="secao-titulo">
+
+                <h2>Movimentações recentes</h2>
+
+                <button class="btn-nova" type="button" disabled>
+                    + Nova transação
+                </button>
+
+            </div>
+
+            <div class="movimentacoes-card">
+
+                @for (movimentacao of movimentacoes; track movimentacao.id) {
+
+                <div class="movimentacao">
+
+                    <div class="movimentacao-icone" [class.receita]="movimentacao.tipo === 'RECEITA'"
+                        [class.despesa]="movimentacao.tipo === 'DESPESA'">
+
+                        <i [class]="movimentacao.tipo === 'RECEITA'
+                  ? 'bi bi-arrow-down-left'
+                  : 'bi bi-arrow-up-right'" aria-hidden="true">
+                        </i>
+
+                    </div>
+
+                    <div class="movimentacao-info">
+                        <strong>{{ movimentacao.descricao }}</strong>
+                        <span>{{ movimentacao.categoria }}</span>
+                    </div>
+
+                    <span class="movimentacao-data">
+                        {{ movimentacao.data | date:'dd MMM':'':'pt-BR' }}
+                    </span>
+
+                    <strong class="movimentacao-valor" [class.valor-receita]="movimentacao.tipo === 'RECEITA'"
+                        [class.valor-despesa]="movimentacao.tipo === 'DESPESA'">
+
+                        {{ movimentacao.tipo === 'RECEITA' ? '+' : '−' }}
+                        {{ movimentacao.valor | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
+
+                    </strong>
+
+                </div>
+
+                }
+
+                <button class="ver-extrato" type="button" disabled>
+                    Ver extrato completo
+                    <i class="bi bi-arrow-right"></i>
+                </button>
+
+            </div>
+
+        </section>
+
+        <section class="metas">
+
+            <div class="secao-titulo">
+
+                <h2>Minhas metas</h2>
+
+                <a routerLink="/app/metas">
+                    Ver todas <i class="bi bi-arrow-right"></i>
+                </a>
+
+            </div>
+
+            <div class="meta-card">
+
+                @if (meta.imagem; as imagem) {
+                <img class="meta-imagem" [src]="imagem" [alt]="meta.nome">
+                } @else {
+                <div class="meta-imagem imagem-padrao">
+                    <i class="bi bi-airplane" aria-hidden="true"></i>
+                </div>
+                }
+
+                <div class="meta-info">
+
+                    <h3>{{ meta.nome }}</h3>
+
+                    <strong class="meta-valor">
+                        {{ meta.valorAtual | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
+                    </strong>
+
+                    <span class="meta-objetivo">
+                        de {{ meta.valorObjetivo | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
+                    </span>
+
+                    <progress [value]="meta.valorAtual" [max]="meta.valorObjetivo" aria-label="Progresso da meta">
+                    </progress>
+
+                    <span class="meta-progresso">
+                        {{ meta.valorAtual / meta.valorObjetivo | percent:'1.0-1':'pt-BR' }}
+                        concluído
+                    </span>
+
+                    <button class="adicionar-valor" type="button" disabled>
+                        Adicionar valor
+                        <i class="bi bi-arrow-right"></i>
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <p class="demonstracao">Dados de demonstração.</p>
+
+</section>
